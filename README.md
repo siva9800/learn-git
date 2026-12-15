@@ -10,13 +10,13 @@ The [`main` branch](https://github.com/siva9800/learn-git/tree/main) of this rep
 
 | Day | Core | Topic | Notes |
 |---:|---|---|---|
-| 1 | C15 | Git Fundamentals & GitHub | [notes](day01-git-fundamentals-and-github/notes.md) |
-| 2 | C16 | Branches, Pull Requests & Code Review | [notes](day02-branches-pull-requests-and-code-review/notes.md) |
-| 3 | C17 | Undo, Recovery & Team Workflows | [notes](day03-undo-recovery-and-team-workflows/notes.md) |
+| 1 | C16 | Git Fundamentals & GitHub | [notes](day01-git-fundamentals-and-github/notes.md) |
+| 2 | C17 | Branches, Pull Requests & Code Review | [notes](day02-branches-pull-requests-and-code-review/notes.md) |
+| 3 | C18 | Undo, Recovery & Team Workflows | [notes](day03-undo-recovery-and-team-workflows/notes.md) |
 
 ## What you need
 
-- The Linux module done, including your C07 health-check and backup scripts.
+- The Linux module done, including your C08 health-check and backup scripts.
 - WSL Ubuntu (or a Linux VM) with Git installed.
 - A free GitHub account.
 

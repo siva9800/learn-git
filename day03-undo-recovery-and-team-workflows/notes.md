@@ -1,6 +1,6 @@
 ---
 day: 3
-core: C17
+core: C18
 title: Undo, Recovery & Team Workflows
 module: Git & GitHub
 summary: Undo any Git mistake without making it worse. Choose between restore, reset and revert by asking whether the commit is shared, recover "lost" commits with the reflog, move a fix with cherry-pick, tag and publish a release, and see how real teams organise branches and repositories.
@@ -14,7 +14,7 @@ Everyone who uses Git makes mistakes with it. You commit the wrong file, delete 
 
 Today you learn to undo calmly. You will learn one question to ask before every undo, the right command for each answer, and how to get back work you thought was gone. Then you will learn how teams organise branches, tags and repositories so that undoing is rarely needed.
 
-You arrive with your `tekart-ops` repository on GitHub from C15, and with feature branches, pull requests, merges and conflicts from C16. Those are not repeated here.
+You arrive with your `tekart-ops` repository on GitHub from C16, and with feature branches, pull requests, merges and conflicts from C17. Those are not repeated here.
 
 ## What you will be able to do
 
@@ -27,11 +27,11 @@ You arrive with your `tekart-ops` repository on GitHub from C15, and with featur
 - Compare trunk-based development with GitFlow, write useful commit messages, and tag and publish a release.
 - Explain why TE Kart has stage tags, and why its app code and infrastructure live in separate repositories.
 
-> [!TIP] Undo commands move changes between the same areas you met in C15: working tree, staging area and repository. Keep the [Git three trees simulator](https://siva9800.github.io/devops-animations/git/git-three-trees.html) open to picture which area each command touches.
+> [!TIP] Undo commands move changes between the same areas you met in C16: working tree, staging area and repository. Keep the [Git three trees simulator](https://siva9800.github.io/devops-animations/git/git-three-trees.html) open to picture which area each command touches.
 
 ## An analogy first: the packing desk, part two
 
-Go back to the TE Kart packing desk from C15. Sealed boxes (commits) sit on your shelf in order, and copies go to the central warehouse (GitHub), where other desks pick them up.
+Go back to the TE Kart packing desk from C16. Sealed boxes (commits) sit on your shelf in order, and copies go to the central warehouse (GitHub), where other desks pick them up.
 
 Now something is wrong. What you can do depends on where the mistake is:
 
@@ -51,7 +51,7 @@ Where the analogy breaks: when you "take the label off" a box with `git reset`, 
 
 Undo commands are best learned by breaking things on purpose. Do it in a practice copy, never in your real repository.
 
-Make a practice "GitHub" (a bare repository, as in C15) from your own `tekart-ops`, then clone it twice: one copy for you, and one for a pretend teammate called Ravi.
+Make a practice "GitHub" (a bare repository, as in C16) from your own `tekart-ops`, then clone it twice: one copy for you, and one for a pretend teammate called Ravi.
 
 ```bash
 rm -rf ~/practice
@@ -81,7 +81,7 @@ git log --oneline
 ea5998d Add TE Kart health-check script
 ```
 
-Your messages and hashes will be different: this is your own history from C15. Everything in sections 1 to 9 happens inside `~/practice`. Nothing you do there can touch your real repository or GitHub.
+Your messages and hashes will be different: this is your own history from C16. Everything in sections 1 to 9 happens inside `~/practice`. Nothing you do there can touch your real repository or GitHub.
 
 ## 2. Undo before you commit: git restore
 
@@ -198,7 +198,7 @@ Switched to a new branch 'feature/backup-retention'
 
 - `cat > file <<'EOF' ... EOF` writes the lines between the two `EOF` markers into the file. The quotes around the first `EOF` stop the shell from expanding `$` inside.
 - `find ... -mtime +7` matches files last changed more than 7 days ago; `-print` lists each one and `-delete` removes it.
-- `${KEEP_DAYS:-7}` means "use the variable `KEEP_DAYS` if it is set, otherwise 7". Use your own backup folder and file name pattern from C07.
+- `${KEEP_DAYS:-7}` means "use the variable `KEEP_DAYS` if it is set, otherwise 7". Use your own backup folder and file name pattern from C08.
 
 Now a second commit that you will soon regret. `sed -i '2i set -x'` inserts `set -x` as line 2 of the health check, which makes bash print every command it runs. Useful for debugging, noisy in logs:
 
@@ -251,7 +251,7 @@ git branch -r --contains HEAD~2
 
 The first command printed nothing: no remote branch contains your newest commit, so it is local. The second printed `origin/main`: that older commit is shared.
 
-> [!NOTE] Both checks read `origin/main`, which is your **memory** of the remote (C15). Run `git fetch` first if you have not talked to the remote recently. And if you pushed a branch, even your own feature branch, assume someone may have fetched it.
+> [!NOTE] Both checks read `origin/main`, which is your **memory** of the remote (C16). Run `git fetch` first if you have not talked to the remote recently. And if you pushed a branch, even your own feature branch, assume someone may have fetched it.
 
 ## 5. Undo local commits: git reset
 
@@ -472,7 +472,7 @@ To /home/asha/practice/remote/tekart-ops.git
    6cba777..70924a4  main -> main
 ```
 
-The practice remote has no branch protection, so these examples push straight to `main` to stay short. On GitHub, each of these would be a reviewed pull request (C16).
+The practice remote has no branch protection, so these examples push straight to `main` to stay short. On GitHub, each of these would be a reviewed pull request (C17).
 
 ### The wrong way: reset --hard and force-push a shared branch
 
@@ -623,7 +623,7 @@ What Ravi should have done from the start: `git pull`, `git revert 6cba777`, `gi
 - **Reverting a merge commit** (for example a merged pull request) needs `-m 1`, which tells Git to keep the side of the merge that was `main` (the first parent). Without it Git stops with `error: commit <hash> is a merge but no -m option was given.`
 - **On GitHub**, a merged pull request has a **Revert** button near the bottom of the page. It opens a **new** pull request that reverts the merge, so the undo is reviewed like any other change. You need write access to the repository.
 - **Changed your mind?** Revert the revert commit. That puts the original change back, again as a new commit.
-- **Prevention:** branch protection, which you set up in C16, blocks force pushes to a protected branch by default. That one setting would have stopped Ravi.
+- **Prevention:** branch protection, which you set up in C17, blocks force pushes to a protected branch by default. That one setting would have stopped Ravi.
 
 > [!WARNING] `git push --force-with-lease` is safer than `--force` only on **your own** branches, for example after tidying your feature branch. It refuses the push if the remote moved since your last fetch (Git reports `(stale info)`), so here it would have refused Ravi's push. But if Ravi had run `git fetch` first, it would have overwritten your commit just the same. It does not make force-pushing a shared branch safe.
 
@@ -748,7 +748,7 @@ git commit -m "Keep backups for 14 days and document it"
 
 ### git cherry-pick: copy one commit to another branch
 
-While testing pruning, you notice a real bug in the backup script from C07. It pipes `pg_dump` into `gzip`. A pipeline's exit status is the status of its **last** command, so when `pg_dump` fails, `gzip` still succeeds and the script reports a good backup. Prove it:
+While testing pruning, you notice a real bug in the backup script from C08. It pipes `pg_dump` into `gzip`. A pipeline's exit status is the status of its **last** command, so when `pg_dump` fails, `gzip` still succeeds and the script reports a good backup. Prove it:
 
 ```bash
 bash -c 'false | gzip > /dev/null; echo "status $?"'
@@ -760,7 +760,7 @@ status 0
 status 1
 ```
 
-`false` is a command that always fails. Without `pipefail`, the failure is hidden (`status 0`). With `pipefail`, the pipeline fails if any part fails. You fix it on the branch you are on. (If your C07 script already says `set -euo pipefail`, the `sed` below changes nothing; read along, and the lab gives you another fix to make.)
+`false` is a command that always fails. Without `pipefail`, the failure is hidden (`status 0`). With `pipefail`, the pipeline fails if any part fails. You fix it on the branch you are on. (If your C08 script already says `set -euo pipefail`, the `sed` below changes nothing; read along, and the lab gives you another fix to make.)
 
 ```bash
 sed -i 's/^set -eu$/set -euo pipefail/' scripts/backup.sh
@@ -834,7 +834,7 @@ To /home/asha/practice/remote/tekart-ops.git
 
 The fix is on `main`. The pruning feature is not. Later, when the feature branch is merged, Git sees the same one-line change on both sides and merges it without a conflict.
 
-If the picked change does not fit the new branch, cherry-pick stops with a conflict, exactly like a merge in C16:
+If the picked change does not fit the new branch, cherry-pick stops with a conflict, exactly like a merge in C17:
 
 ```text
 CONFLICT (content): Merge conflict in prune.conf
@@ -861,7 +861,7 @@ A **branching strategy** is a team's agreement about which branches exist, how l
 
 Everyone integrates into `main`, often. Each change lives on a **short-lived branch**: one person, a day or two at most, reviewed in a pull request and tested by CI, then merged and deleted. `main` must always be releasable, so releases are simply tags on `main`. Unfinished features can still be merged safely behind **feature flags**, settings that keep new code switched off in production until it is ready.
 
-**GitHub flow** is the simple form of this that you used in C16: branch from `main`, pull request, review, merge, deploy.
+**GitHub flow** is the simple form of this that you used in C17: branch from `main`, pull request, review, merge, deploy.
 
 ```mermaid
 gitGraph
@@ -943,7 +943,7 @@ Commit messages are the only documentation every change is guaranteed to have. D
 
 The Git documentation's convention:
 
-- A **subject line** of no more than 50 characters that summarises the change. Write it as a command: "Add", "Fix", "Make", not "Added" or "Fixes". C15's test still works: it should complete "If applied, this commit will...".
+- A **subject line** of no more than 50 characters that summarises the change. Write it as a command: "Add", "Fix", "Make", not "Added" or "Fixes". C16's test still works: it should complete "If applied, this commit will...".
 - A **blank line**, then a **body** that explains **why**, when the reason is not obvious. The diff already shows what.
 
 `-m` twice gives a subject and a body:
@@ -1321,7 +1321,7 @@ The first command puts a branch on your current commit, so the three commits are
 
 ### Scenario 4: a password committed, not yet pushed
 
-You committed `backup.sh` with a password in it, two commits ago, and have not pushed. Because the commits are local, you can rewrite them: `git reset --soft HEAD~2` puts both commits' changes back in the staging area. Remove the password (read it from `~/.pgpass` as in C15), `git add`, and commit again. Before pushing, search what you are about to publish: `git log -p origin/main..HEAD | grep -i passw`. If it had already been pushed, this would be the C15 scenario: rotate the password first, because every clone already has it.
+You committed `backup.sh` with a password in it, two commits ago, and have not pushed. Because the commits are local, you can rewrite them: `git reset --soft HEAD~2` puts both commits' changes back in the staging area. Remove the password (read it from `~/.pgpass` as in C16), `git add`, and commit again. Before pushing, search what you are about to publish: `git log -p origin/main..HEAD | grep -i passw`. If it had already been pushed, this would be the C16 scenario: rotate the password first, because every clone already has it.
 
 ### Scenario 5: the tag points at the wrong commit
 
@@ -1405,9 +1405,9 @@ points: 40
 
 You will lose a commit on purpose and recover it with the reflog, fix a real bug in your backup script, move only that fix to `main` with cherry-pick, tag and publish your first release, and then work with a partner on parallel branches with reviews and a conflict.
 
-Work in your WSL Ubuntu terminal (or the course Linux VM) on the machine with your `~/tekart-ops` repository from C15. Every `check:` command can be run from any folder.
+Work in your WSL Ubuntu terminal (or the course Linux VM) on the machine with your `~/tekart-ops` repository from C16. Every `check:` command can be run from any folder.
 
-You need: your `tekart-ops` repository on GitHub with your C07 scripts (C15), the pull request skills from C16, and a **partner** from your batch for the last step. Exchange GitHub usernames before you start.
+You need: your `tekart-ops` repository on GitHub with your C08 scripts (C16), the pull request skills from C17, and a **partner** from your batch for the last step. Exchange GitHub usernames before you start.
 
 > [!NOTE] The checks look for exact branch names (`feature/backup-retention`, `fix/backup-pipefail`) and the tag `v1.0.0`. Use these names, and do not delete `feature/backup-retention` during the lab: it holds the original of your fix.
 
@@ -1421,7 +1421,7 @@ git status
 ```
 Then invite your partner to your repository: on GitHub, open `tekart-ops`, click **Settings**, then **Collaborators** in the Access section, then **Add people**, and pick your partner's username. Your partner accepts the invitation from the email GitHub sends. Accept theirs too.
 check: git -C ~/tekart-ops fetch -q && test -z "$(git -C ~/tekart-ops status --porcelain)" && test "$(git -C ~/tekart-ops rev-parse main)" = "$(git -C ~/tekart-ops rev-parse origin/main)"
-hint: If `git status` lists changed files, commit them on a branch or stash them (`git stash push -u -m "before C17"`). If your `main` is ahead of `origin/main`, you committed on `main` directly: move those commits to a branch (Members, scenario 3) and open a pull request.
+hint: If `git status` lists changed files, commit them on a branch or stash them (`git stash push -u -m "before C18"`). If your `main` is ahead of `origin/main`, you committed on `main` directly: move those commits to a branch (Members, scenario 3) and open a pull request.
 
 ## Make a commit, lose it, and recover it with the reflog
 Create the branch:
@@ -1443,7 +1443,7 @@ hint: The check needs three things: the `reset: moving to HEAD~2` entry in the b
 
 ## Fix the backup bug on the feature branch
 First prove the bug with the two `bash -c` lines from section 9 of the notes. Then open `scripts/backup.sh` and make sure its `set` line reads `set -euo pipefail` (if yours says `set -eu`, the `sed` command from the notes does it). Check `git diff`, then commit with the message `Make backup.sh fail when pg_dump fails`. Do not push or merge this branch: the pruning feature is not ready.
-If your script already had `pipefail` from C07, make a different real fix to `backup.sh` instead, for example exiting with an error message when the backup folder does not exist, and commit it with a clear message. The fix commit must change only `scripts/backup.sh`.
+If your script already had `pipefail` from C08, make a different real fix to `backup.sh` instead, for example exiting with an error message when the backup folder does not exist, and commit it with a clear message. The fix commit must change only `scripts/backup.sh`.
 check: test "$(git -C ~/tekart-ops diff-tree --no-commit-id --name-only -r feature/backup-retention)" = scripts/backup.sh && ! git -C ~/tekart-ops merge-base --is-ancestor feature/backup-retention origin/main
 hint: The check looks at the newest commit on `feature/backup-retention`: it must change `scripts/backup.sh` and nothing else, and the branch must not have been merged into `main`. If you committed other files with it, `git reset --soft HEAD~1`, unstage the extra files with `git restore --staged <file>`, and commit again.
 

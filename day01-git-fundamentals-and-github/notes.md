@@ -1,6 +1,6 @@
 ---
 day: 1
-core: C15
+core: C16
 title: Git Fundamentals & GitHub
 module: Git & GitHub
 summary: Turn your TE Kart scripts into a history you can trust. Learn the working tree, staging area, commits, branches and remotes, then push your own repository to GitHub over SSH and prove your copy matches GitHub's.
@@ -19,7 +19,7 @@ Today that ends. From today, every script and every config file you write goes i
 - Explain what Git does and how it is different from GitHub.
 - Describe the three places a change lives: the working tree, the staging area and the repository.
 - Make commits, read the history and see exactly what changed.
-- Say what a branch is, and create and switch branches (the full story is in C16).
+- Say what a branch is, and create and switch branches (the full story is in C17).
 - Connect a local repository to GitHub with an SSH key, then clone, fetch, pull and push.
 - Keep secrets and large files out of Git with `.gitignore`, and check what you are about to commit before you commit it.
 - Prove that your local history and GitHub's history are the same.
@@ -69,7 +69,7 @@ Why does a DevOps engineer care? Because the things you run in production are te
 
 ## 2. Set up Git once
 
-Work in your **WSL Ubuntu terminal** (or your course Linux VM) for this whole day. Your C07 scripts are there, and this is where TE Kart runs.
+Work in your **WSL Ubuntu terminal** (or your course Linux VM) for this whole day. Your C08 scripts are there, and this is where TE Kart runs.
 
 > [!WARNING] Git for Windows and Git inside WSL are two separate installations. They have separate settings and separate SSH keys. Pick WSL and stay there, or you will configure one and use the other.
 
@@ -191,7 +191,7 @@ No commits yet
 nothing to commit (create/copy files and use "git add" to track)
 ```
 
-Now bring in your health-check script from C07. In these notes it looks like this (yours may be longer, which is fine):
+Now bring in your health-check script from C08. In these notes it looks like this (yours may be longer, which is fine):
 
 ```bash
 #!/bin/bash
@@ -441,7 +441,7 @@ Deleted branch try-retries (was 0656095).
 
 > [!NOTE] Older tutorials use `git checkout -b name` and `git checkout name`. They still work. `git checkout` does several unrelated jobs, so Git added `git switch` (only for branches) and `git restore` (only for files). These notes use the newer commands.
 
-That is all you need about branches today. Day C16 covers feature branches, pull requests, merging and conflicts.
+That is all you need about branches today. Day C17 covers feature branches, pull requests, merging and conflicts.
 
 ## 8. The wrong way: "git add ." without looking
 
@@ -512,7 +512,7 @@ git status --short
 ?? scripts/backup.sh
 ```
 
-`??` means untracked. You are back to a safe state. (Undoing changes is a whole topic of its own in C17. Today you only need this one command, and `git status` prints it for you.)
+`??` means untracked. You are back to a safe state. (Undoing changes is a whole topic of its own in C18. Today you only need this one command, and `git status` prints it for you.)
 
 Then fix the cause, not the symptom:
 
@@ -790,7 +790,7 @@ Fast-forward
 | Moves `origin/main` | Yes | Yes |
 | Moves your `main` | No | Yes |
 | Changes files in your working tree | No | Yes |
-| Can stop and ask you to combine work | No | Yes, when both sides have new commits (C16) |
+| Can stop and ask you to combine work | No | Yes, when both sides have new commits (C17) |
 
 The daily habit: **pull before you start, push when you finish.**
 
@@ -812,7 +812,7 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 Git refuses because accepting your push would throw away the other person's commit. Run `git fetch` and `git status`.
 
 - If status says you are **behind**, you have no new commits of your own: `git pull`, then `git push`.
-- If status says your branch and `origin/main` **have diverged**, both sides have new commits. With no pull preference configured (as on a fresh Ubuntu install), `git pull` then stops with `fatal: Need to specify how to reconcile divergent branches.` Combining two lines of work is a merge or a rebase, which is the subject of C16. Nothing is lost while you wait: your commit is safe in your local repository.
+- If status says your branch and `origin/main` **have diverged**, both sides have new commits. With no pull preference configured (as on a fresh Ubuntu install), `git pull` then stops with `fatal: Need to specify how to reconcile divergent branches.` Combining two lines of work is a merge or a rebase, which is the subject of C17. Nothing is lost while you wait: your commit is safe in your local repository.
 
 > [!WARNING] Never use `git push --force` to make a rejection go away. It replaces the remote's history with yours and deletes your teammate's work from the shared branch.
 
@@ -825,7 +825,7 @@ GitHub must know who you are before it lets you push, or clone a private reposit
 
 ### What an SSH key pair is
 
-You met SSH keys in C03 when you logged in to a server. The idea is the same.
+You met SSH keys in C04 when you logged in to a server. The idea is the same.
 
 - The **private key** (`~/.ssh/id_ed25519`) stays on your machine. Never share it, never copy it into a repository, never paste it into a chat.
 - The **public key** (`~/.ssh/id_ed25519.pub`) is safe to share. You give it to GitHub.
@@ -849,7 +849,7 @@ sequenceDiagram
 ls -al ~/.ssh
 ```
 
-If you see `id_ed25519` and `id_ed25519.pub`, you already have a key (perhaps the one you made in C03). You can reuse it and skip to step 3.
+If you see `id_ed25519` and `id_ed25519.pub`, you already have a key (perhaps the one you made in C04). You can reuse it and skip to step 3.
 
 > [!WARNING] If `ssh-keygen` asks `Overwrite (y/n)?`, answer **n**. Overwriting replaces your old key, and every server that trusted the old key will stop letting you in.
 
@@ -1060,7 +1060,7 @@ Official references: [Pro Git book](https://git-scm.com/book/en/v2) (free), [Git
 - The repository is the **source of truth**; servers get installed copies, and `diff` proves they match.
 - **Prove it:** `git rev-parse HEAD` equals `git ls-remote origin refs/heads/main`.
 
-Next, in C16: feature branches, pull requests, code review, and what to do when two people change the same line.
+Next, in C17: feature branches, pull requests, code review, and what to do when two people change the same line.
 
 # Members
 
@@ -1132,7 +1132,7 @@ A repository takes minutes to clone. `git count-objects -vH` shows a large `size
 
 ### Scenario 4: Friday evening, push rejected
 
-A teammate's change is blocking yours: `! [rejected] main -> main (fetch first)`. Someone suggests `git push --force` "just this once". The correct answer is no: force-pushing a shared branch deletes your teammate's commit from it. Fetch, look at what arrived (`git log main..origin/main`), integrate it (C16 covers merge and rebase), test, then push normally. In C16 you will also set branch protection so `main` cannot be force-pushed at all.
+A teammate's change is blocking yours: `! [rejected] main -> main (fetch first)`. Someone suggests `git push --force` "just this once". The correct answer is no: force-pushing a shared branch deletes your teammate's commit from it. Fetch, look at what arrived (`git log main..origin/main`), integrate it (C17 covers merge and rebase), test, then push normally. In C17 you will also set branch protection so `main` cannot be force-pushed at all.
 
 # Quiz
 
@@ -1197,7 +1197,7 @@ A teammate's change is blocking yours: `! [rejected] main -> main (fetch first)`
 - [ ] A separate repository on GitHub
 - [ ] A backup of the staging area
 - [x] A name that points at one commit and moves forward when you commit on it
-> That is why branches are instant and cheap to create. C16 shows how to use them for every change.
+> That is why branches are instant and cheap to create. C17 shows how to use them for every change.
 
 ## Which pair of commands proves that your local `main` matches `main` on GitHub?
 - [ ] `git status` and `git log`
@@ -1210,13 +1210,13 @@ A teammate's change is blocking yours: `! [rejected] main -> main (fetch first)`
 time: 75 min
 points: 40
 
-You will set up Git and an SSH key, clone the three TE Kart repositories, create your own `tekart-ops` repository with your C07 scripts, push it to GitHub, and prove that GitHub has exactly your history.
+You will set up Git and an SSH key, clone the three TE Kart repositories, create your own `tekart-ops` repository with your C08 scripts, push it to GitHub, and prove that GitHub has exactly your history.
 
-Work in your WSL Ubuntu terminal (or the course Linux VM), on the machine where your C07 scripts are. Every `check:` command can be run from any folder.
+Work in your WSL Ubuntu terminal (or the course Linux VM), on the machine where your C08 scripts are. Every `check:` command can be run from any folder.
 
-You need: a GitHub account, and your two C07 scripts (the TE Kart health check and the nightly database backup) with their systemd `.service` and `.timer` files.
+You need: a GitHub account, and your two C08 scripts (the TE Kart health check and the nightly database backup) with their systemd `.service` and `.timer` files.
 
-> [!NOTE] If you lost your C07 scripts, rebuild them from your C07 notes before you start. Do not copy someone else's: this repository is your work record for the rest of the course.
+> [!NOTE] If you lost your C08 scripts, rebuild them from your C08 notes before you start. Do not copy someone else's: this repository is your work record for the rest of the course.
 
 The practice folder from the notes (`~/practice`) is separate from this lab. Delete it with `rm -rf ~/practice` if you like; the lab starts fresh in `~/tekart-ops`.
 
@@ -1248,7 +1248,7 @@ In each one, run `git log --oneline -5`, `git branch -a` and `git remote -v`, an
 check: git -C ~/tekart/frontend remote get-url origin | grep -q tekart-frontend && git -C ~/tekart/backend remote get-url origin | grep -q tekart-backend && git -C ~/tekart/infra remote get-url origin | grep -q tekart-infra
 hint: "ERROR: Repository not found." means the name is wrong or your GitHub account has no access yet. Send your GitHub username to your instructor. The last word in each clone command is the folder name to create.
 
-## Create your tekart-ops repository with the C07 files
+## Create your tekart-ops repository with the C08 files
 Create `~/tekart-ops` with `git init`. Copy your scripts in as `scripts/healthcheck.sh` and `scripts/backup.sh`, and your unit files into `systemd/`. If you do not remember where they are, `systemctl cat healthcheck.service` shows the script path on the `ExecStart` line. Make sure both scripts are executable (`chmod +x`).
 check: git -C ~/tekart-ops rev-parse --is-inside-work-tree >/dev/null && test -x ~/tekart-ops/scripts/healthcheck.sh && test -x ~/tekart-ops/scripts/backup.sh && ls ~/tekart-ops/systemd/*.timer >/dev/null
 hint: `cp /usr/local/bin/healthcheck.sh ~/tekart-ops/scripts/` and `cp /etc/systemd/system/healthcheck.service /etc/systemd/system/healthcheck.timer ~/tekart-ops/systemd/`. If your files have different names, rename the copies in the repository to these names.

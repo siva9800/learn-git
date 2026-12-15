@@ -1,6 +1,6 @@
 ---
 day: 2
-core: C16
+core: C17
 title: Branches, Pull Requests & Code Review
 module: Git & GitHub
 summary: Stop pushing straight to main. Make every TE Kart change on its own branch, send it through a pull request that a teammate reviews, choose between merge and rebase, resolve a conflict on purpose, and lock main with a GitHub ruleset so nobody can skip the review.
@@ -10,7 +10,7 @@ free_questions: 3
 
 # Notes
 
-At the end of C15 your TE Kart scripts were in Git and on GitHub. You edited, committed and pushed straight to `main`. With one person, that works.
+At the end of C16 your TE Kart scripts were in Git and on GitHub. You edited, committed and pushed straight to `main`. With one person, that works.
 
 Now picture two people. Asha raises the health check's timeout because the store is slow during a sale. On the same morning Ravi makes the timeout configurable. Both edit the same line. Both push to `main`. Somebody's change wins, nobody reviewed either one, and the health check that pages the on-call engineer at night is now whatever was pushed last.
 
@@ -31,7 +31,7 @@ Today you fix that. From today, **nobody pushes to `main`**. Every change goes o
 
 ## An analogy first: changing the TE Kart warehouse shelves
 
-Go back to TE Kart's warehouse from C15. The main shelves are what the pickers use to fill real orders. If something on them is wrong, customers get the wrong parcel.
+Go back to TE Kart's warehouse from C16. The main shelves are what the pickers use to fill real orders. If something on them is wrong, customers get the wrong parcel.
 
 - **The side bay.** Nobody rearranges the main shelves directly. You take a trolley to a side bay and prepare your change there. If it goes wrong, the main shelves never noticed.
 - **The change request form.** When your trolley is ready, you fill in a form: what you changed, why, and how you checked it.
@@ -50,14 +50,14 @@ Go back to TE Kart's warehouse from C15. The main shelves are what the pickers u
 | Lock on the shelf door | **Branch protection (ruleset)** | A GitHub rule that blocks direct pushes to `main` and requires an approved PR |
 | Two trolleys for one slot | **Merge conflict** | Two branches changed the same lines, and a person must choose the result |
 
-Where the analogy breaks: preparing a trolley takes effort, but a Git branch costs almost nothing. As you saw in C15, a branch is only a name that points at a commit. That is why teams can make a new branch for every small change.
+Where the analogy breaks: preparing a trolley takes effort, but a Git branch costs almost nothing. As you saw in C16, a branch is only a name that points at a commit. That is why teams can make a new branch for every small change.
 
 ## 1. The wrong way: everyone pushes to main
 
 Here is what goes wrong when a team shares one branch and pushes to it directly:
 
 1. **Nobody reads a change before it is live.** A typo in the health check reaches the server the moment someone pulls.
-2. **Changes collide.** Two people edit the same file. One push is rejected (you saw `! [rejected] main -> main (fetch first)` in C15), and the rushed fix-up is where mistakes happen.
+2. **Changes collide.** Two people edit the same file. One push is rejected (you saw `! [rejected] main -> main (fetch first)` in C16), and the rushed fix-up is where mistakes happen.
 3. **There is no record of why.** `git log` says what changed. It does not say what was discussed, what was tested, or who agreed.
 4. **Half-finished work blocks everyone.** If your change needs two days, `main` is broken for two days, or you do not commit for two days.
 
@@ -65,7 +65,7 @@ The fix is a workflow, not a command: **branch, pull request, review, merge.** G
 
 ## 2. Practice setup: two teammates, one remote
 
-To see two people work at once, you need two copies of a repository and one shared remote. As in C15, a **bare** repository on your disk stands in for GitHub. Each person gets their own clone.
+To see two people work at once, you need two copies of a repository and one shared remote. As in C16, a **bare** repository on your disk stands in for GitHub. Each person gets their own clone.
 
 Work in your WSL Ubuntu terminal. Create the shared remote and Asha's clone:
 
@@ -82,7 +82,7 @@ warning: You appear to have cloned an empty repository.
 done.
 ```
 
-The warning is expected: the remote has no commits yet. Give Asha's clone the health-check script from C15 and a README, then push:
+The warning is expected: the remote has no commits yet. Give Asha's clone the health-check script from C16 and a README, then push:
 
 ```bash
 cd asha
@@ -182,7 +182,7 @@ Why pull first? A branch starts from whatever commit you are on. If your `main` 
 
 ### Change, look, commit
 
-She edits the script (with nano or any editor) and changes `--max-time 10` to `--max-time 15`. Look before you commit, as in C15:
+She edits the script (with nano or any editor) and changes `--max-time 10` to `--max-time 15`. Look before you commit, as in C16:
 
 ```bash
 git diff
@@ -233,7 +233,7 @@ To /home/asha/practice/c16/remote/tekart-ops.git
 branch 'fix/healthcheck-timeout' set up to track 'origin/fix/healthcheck-timeout'.
 ```
 
-The branch now exists on the remote too, and `-u` links the local branch to it, exactly like `main` in C15. When you push a new branch to GitHub, GitHub also prints a link that opens a pull request for it:
+The branch now exists on the remote too, and `-u` links the local branch to it, exactly like `main` in C16. When you push a new branch to GitHub, GitHub also prints a link that opens a pull request for it:
 
 ```text
 remote: Create a pull request for 'fix/healthcheck-timeout' on GitHub by visiting:
@@ -368,7 +368,7 @@ GitHub fills the description box from a file called `.github/pull_request_templa
 ### What a reviewer of a TE Kart change looks for
 
 1. **Does it do what the description says, and nothing else?** A PR titled "raise the timeout" that also changes the backup script is two PRs.
-2. **Is it correct?** For a script: quoting, exit codes, `set -euo pipefail`. Did the author run `bash -n` and `shellcheck` (C07)?
+2. **Is it correct?** For a script: quoting, exit codes, `set -euo pipefail`. Did the author run `bash -n` and `shellcheck` (C08)?
 3. **What happens when it fails?** Does the health check still exit non-zero when the store is down? Will the timer notice?
 4. **Is anything secret in it?** Passwords, tokens, internal addresses.
 5. **Can it be rolled back?** Is it small enough to undo cleanly?
@@ -546,7 +546,7 @@ Successfully rebased and updated refs/heads/try-rebase.
 * 4da7db6 Add TE Kart health-check script and README
 ```
 
-A straight line, and no merge commit. But look closely at the hash: Ravi's commit was `319cf55`, and now it is `3e82cb8`. Same message, same change, **different commit**. A commit's hash covers its parent (C15), and this commit now has a different parent. Rebase does not move commits. It makes new copies and moves the branch label to them.
+A straight line, and no merge commit. But look closely at the hash: Ravi's commit was `319cf55`, and now it is `3e82cb8`. Same message, same change, **different commit**. A commit's hash covers its parent (C16), and this commit now has a different parent. Rebase does not move commits. It makes new copies and moves the branch label to them.
 
 ```mermaid
 flowchart RL
@@ -649,7 +649,7 @@ To /home/asha/practice/c16/remote/tekart-ops.git
 
 ### When git pull asks you to choose
 
-In C15 you met this message and were told C16 would explain it. A reviewer can add a commit to your PR branch on GitHub (for example by accepting a suggested change). That is what Asha did on Ravi's docs PR: she committed a wording change to `docs/timer-readme` from the PR page. Ravi, not knowing, added a line to the same README on his laptop:
+In C16 you met this message and were told C17 would explain it. A reviewer can add a commit to your PR branch on GitHub (for example by accepting a suggested change). That is what Asha did on Ravi's docs PR: she committed a wording change to `docs/timer-readme` from the PR page. Ravi, not knowing, added a line to the same README on his laptop:
 
 ```bash
 printf 'Logs go to the journal: journalctl -u healthcheck.service\n' >> README.md
@@ -854,7 +854,7 @@ syntax OK
 ```
 
 - `grep -nE` searches for any line starting with one of the three markers. `grep` exits with 1 when it finds nothing, so `|| echo` prints "no markers" only in that case.
-- `bash -n` reads the script and checks its syntax without running it. Combined with `shellcheck` (C07), it catches most broken resolutions.
+- `bash -n` reads the script and checks its syntax without running it. Combined with `shellcheck` (C08), it catches most broken resolutions.
 
 Now mark the file resolved and complete the merge:
 
@@ -1026,7 +1026,7 @@ Fast-forward
  2 files changed, 5 insertions(+), 2 deletions(-)
 ```
 
-Notice the first two lines: before the pull, Git said "up to date" about a remote that had moved. You know why from C15. `git pull` on `main` is always a fast-forward in this workflow, because nobody commits on `main` locally.
+Notice the first two lines: before the pull, Git said "up to date" about a remote that had moved. You know why from C16. `git pull` on `main` is always a fast-forward in this workflow, because nobody commits on `main` locally.
 
 Delete the merged local branch, and the remote-tracking branches whose remote branch is gone:
 
@@ -1146,13 +1146,13 @@ Three pieces of evidence in one commit:
 - `Conflicts: scripts/healthcheck.sh`: because he used `--no-edit`, Git kept its note of which file conflicted in the message.
 - `diff --cc` is a **combined diff**. It has two columns of `+` and `-`, one for each parent. A line starting with `++` exists in **neither** parent: it is the line the person resolving the conflict wrote. A reviewer can check the resolution here without reading the whole file.
 
-On GitHub, the proof is on the PR page: the **Conversation** tab shows the reviewer's "approved these changes" and the purple **Merged** badge. Finally, the C15 check still applies: `git rev-parse HEAD` must equal `git ls-remote origin refs/heads/main`.
+On GitHub, the proof is on the PR page: the **Conversation** tab shows the reviewer's "approved these changes" and the purple **Merged** badge. Finally, the C16 check still applies: `git rev-parse HEAD` must equal `git ls-remote origin refs/heads/main`.
 
 ## Common mistakes and how to diagnose them
 
 | You see | What it means | Check with | Fix |
 |---|---|---|---|
-| You committed, then noticed `git branch` says `* main` | You worked on `main` instead of a branch | `git status` says `Your branch is ahead of 'origin/main' by 1 commit.` | Do not push. Run `git switch -c fix/name` to keep the work on a branch; moving `main` back is covered in C17 |
+| You committed, then noticed `git branch` says `* main` | You worked on `main` instead of a branch | `git status` says `Your branch is ahead of 'origin/main' by 1 commit.` | Do not push. Run `git switch -c fix/name` to keep the work on a branch; moving `main` back is covered in C18 |
 | `fatal: Need to specify how to reconcile divergent branches.` | Your branch and its remote both have new commits | `git status` says "have diverged" | `git pull --rebase` if your extra commits are unpushed; otherwise `git pull --no-rebase` |
 | `CONFLICT (content): Merge conflict in <file>` | Both sides changed the same lines | `git status` lists `both modified` | Edit, verify (`bash -n`, `git diff --check`), `git add`, then `git commit` (merge) or `git rebase --continue` (rebase) |
 | `error: Merging is not possible because you have unmerged files.` | A merge or rebase is still in progress | `git status` | Finish it, or `git merge --abort` / `git rebase --abort` |
@@ -1188,7 +1188,7 @@ Official references: [Pro Git: basic branching and merging](https://git-scm.com/
 - A **ruleset** on `main` (Active, require a PR, 1 approval, block force pushes, restrict deletions) turns the habit into a rule. Free plan: public repositories only.
 - **Prove it:** `git log --first-parent` shows one merge per PR; `git show` on the resolution merge shows the `++` lines you wrote; the PR page shows the approval.
 
-Next, in C17: undoing mistakes (`revert`, `reset`, `reflog`), `stash` and `cherry-pick`, branching strategies, and tags for releases.
+Next, in C18: undoing mistakes (`revert`, `reset`, `reflog`), `stash` and `cherry-pick`, branching strategies, and tags for releases.
 
 # Members
 
@@ -1238,7 +1238,7 @@ One night someone pushed a change straight to `main` of the ops repository. It w
 
 Diagnose: `git log --first-parent --oneline main` shows the change as a plain commit, not a "Merge pull request" commit, so it never went through a PR. The protection rule did not have "Do not allow bypassing the above settings" ticked, and the person who pushed was a repository admin: by default, classic protection does not apply to admins.
 
-Fix: revert the bad commit through a PR (C17), then move to a ruleset with an empty bypass list, or tick the bypass option. Prevent: add a status check that runs `bash -n` and `shellcheck`, and a test that runs the health check against a stopped backend and expects exit code 1. The lesson: test your protection by trying to break it.
+Fix: revert the bad commit through a PR (C18), then move to a ruleset with an empty bypass list, or tick the bypass option. Prevent: add a status check that runs `bash -n` and `shellcheck`, and a test that runs the health check against a stopped backend and expects exit code 1. The lesson: test your protection by trying to break it.
 
 ### Scenario 2: a conflict resolution that kept both sides
 
@@ -1250,7 +1250,7 @@ Diagnose: `git log --merges` finds the resolution merge; `git show <merge>` show
 
 Two engineers were both pushing to `feature/new-backup`. One rebased it onto `main` and force-pushed. The other pulled and saw their recent commits duplicated, then hit conflicts on changes they never touched.
 
-What happened: the rebase replaced commits both people had, breaking the golden rule. `--force-with-lease` did not help because the person who rebased had fetched just before. Recovery: stop pushing, agree which version of the branch is correct, and have the second engineer re-apply their missing commits on top (C17 shows how to find "lost" commits with `reflog` and move them with `cherry-pick`). Prevent: shared branches are merged, never rebased; or each person works on their own branch and opens their own PR.
+What happened: the rebase replaced commits both people had, breaking the golden rule. `--force-with-lease` did not help because the person who rebased had fetched just before. Recovery: stop pushing, agree which version of the branch is correct, and have the second engineer re-apply their missing commits on top (C18 shows how to find "lost" commits with `reflog` and move them with `cherry-pick`). Prevent: shared branches are merged, never rebased; or each person works on their own branch and opens their own PR.
 
 ### Scenario 4: the three-week branch
 
@@ -1342,11 +1342,11 @@ points: 40
 
 You will lock `main` of your `tekart-ops` repository with a ruleset, make a small TE Kart change to the health-check script on two branches that collide on the same line, get both through reviewed pull requests, and resolve the conflict between them on your own branch.
 
-Work in your WSL Ubuntu terminal, in the `~/tekart-ops` repository you pushed to GitHub in C15. Every `check:` command can be run from any folder.
+Work in your WSL Ubuntu terminal, in the `~/tekart-ops` repository you pushed to GitHub in C16. Every `check:` command can be run from any folder.
 
 You need:
 
-- Your `tekart-ops` repository from C15, with `scripts/healthcheck.sh` and SSH access to GitHub.
+- Your `tekart-ops` repository from C16, with `scripts/healthcheck.sh` and SSH access to GitHub.
 - **A partner** with a GitHub account, who will review your pull requests while you review theirs. If you have no partner, ask your instructor to be your reviewer.
 
 > [!NOTE] GitHub only lets someone other than the author approve a pull request, and only collaborators with write access count. That is why this lab needs a second person. Four of the checks also read GitHub's public API, which allows about 60 requests an hour from one network address without logging in. If a whole class shares one connection and a check fails with `403`, wait a few minutes and run it again.
@@ -1363,7 +1363,7 @@ check: (cd ~/tekart-ops && git fetch -q && test "$(git branch --show-current)" =
 hint: If `git status` lists changes, commit them or remove them first. If your branch is "ahead" of origin/main, you have local commits that were never pushed: push them before you start, because from this lab on, main only changes through pull requests.
 
 ## Make the repository public and add your partner
-On GitHub Free, rulesets work on public repositories only. Before you make `tekart-ops` public, prove once more that its history has no secrets, using the same search as in C15: `git log -p --all | grep -inE 'passw(or)?d=.?[A-Za-z0-9]|://[^:/ ]+:[^@ /$]+@'` must print nothing. Also look at `git log --format='%an <%ae>' | sort -u`: the names and emails listed become public. Then on GitHub: **Settings**, **General**, scroll to **Danger Zone**, click **Change visibility** and choose public, then confirm. Next, **Settings**, **Collaborators**, **Add people**, and invite your partner. Your partner accepts the invitation from their email or GitHub notifications. Do the same in the other direction, so you can review your partner's pull requests.
+On GitHub Free, rulesets work on public repositories only. Before you make `tekart-ops` public, prove once more that its history has no secrets, using the same search as in C16: `git log -p --all | grep -inE 'passw(or)?d=.?[A-Za-z0-9]|://[^:/ ]+:[^@ /$]+@'` must print nothing. Also look at `git log --format='%an <%ae>' | sort -u`: the names and emails listed become public. Then on GitHub: **Settings**, **General**, scroll to **Danger Zone**, click **Change visibility** and choose public, then confirm. Next, **Settings**, **Collaborators**, **Add people**, and invite your partner. Your partner accepts the invitation from their email or GitHub notifications. Do the same in the other direction, so you can review your partner's pull requests.
 check: curl -fsS "https://api.github.com/repos/$(git -C ~/tekart-ops remote get-url origin | sed -E 's#^.*github\.com[:/]##; s#\.git$##')" | grep -q '"private": false'
 hint: The check asks GitHub's public API about the repository in your origin URL. If it fails, the repository is still private (the API answers 404 for private repositories it cannot see). If you have GitHub Pro (for example through GitHub Education) you may keep the repository private: this check and the two API-based checks later cannot see it, so put screenshots of the ruleset and approvals in your assignment instead.
 
@@ -1404,7 +1404,7 @@ git push origin fix/healthcheck-timeout:main
 ```
 Then open a pull request on GitHub: base `main`, compare `fix/healthcheck-timeout`. Write a description with **Why**, **What changed**, **How I tested it** and **Risk and rollback** (section 4), and request a review from your partner.
 check: (cd ~/tekart-ops && git fetch -q && t=$(git rev-parse -q --verify origin/fix/healthcheck-timeout) && git ls-remote origin 'refs/pull/*/head' | grep -q "^$t" && ! git merge-base --is-ancestor "$t" origin/main)
-hint: GitHub keeps a hidden ref `refs/pull/N/head` for every pull request, and the check looks for one pointing at your branch. If the direct push was accepted instead of refused, your ruleset is not active: GitHub has just taken an unreviewed change, which is exactly what the ruleset is for. Fix the ruleset and tell your instructor (undoing a pushed commit is a C17 topic).
+hint: GitHub keeps a hidden ref `refs/pull/N/head` for every pull request, and the check looks for one pointing at your branch. If the direct push was accepted instead of refused, your ruleset is not active: GitHub has just taken an unreviewed change, which is exactly what the ruleset is for. Fix the ruleset and tell your instructor (undoing a pushed commit is a C18 topic).
 
 ## Get PR 1 reviewed and merged
 Your partner reviews the **Files changed** tab, leaves at least one line comment (for example asking how you chose 15 seconds), and submits the review with **Approve**. Reply to the comment. While you wait, review your partner's PR 1 the same way, in their repository. Then merge your PR with **Create a merge commit**, confirm, and click **Delete branch**. Look at your local graph afterwards with `git fetch` and `git log --oneline --graph --all`.
