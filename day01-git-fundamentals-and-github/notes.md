@@ -10,64 +10,63 @@ free_questions: 3
 
 # Notes
 
-In the Linux module you wrote two scripts that keep TE Kart alive: a health check that runs every few minutes, and a nightly database backup. Right now they live in one place, on one machine. If someone edits them at 2 a.m. and the backup stops working, nobody can say what changed, who changed it, or what the working version looked like.
+Today we understand Git and GitHub: what they are, why every software team uses them, how to set them up on your laptop, and the concepts you will use every single day from now on.
 
-Today that ends. From today, every script and every config file you write goes into **Git**, and from Git to **GitHub**.
+## Why do we need Git?
 
-## What you will be able to do
+Imagine you are a developer at TE Kart, our online store. You wrote the code for a new feature, and by mistake you wrote something wrong. Now you want to go back to the version that was working yesterday.
 
-- Explain what Git does and how it is different from GitHub.
-- Describe the three places a change lives: the working tree, the staging area and the repository.
-- Make commits, read the history and see exactly what changed.
-- Say what a branch is, and create and switch branches (the full story is in C17).
-- Connect a local repository to GitHub with an SSH key, then clone, fetch, pull and push.
-- Keep secrets and large files out of Git with `.gitignore`, and check what you are about to commit before you commit it.
-- Prove that your local history and GitHub's history are the same.
+If it is 2 lines, you can fix it yourself. What if the feature is 1,000 lines spread over ten files? Do you remember what every one of those lines looked like yesterday? Nobody does.
 
-> [!TIP] Open the [Git three trees simulator](https://siva9800.github.io/devops-animations/git/git-three-trees.html) in another tab. You can click through add and commit while you read.
+So you need a system that saves every version of your code, shows you exactly what changed between two versions, and lets you go back to any of them. That is called a **version control system**.
 
-## An analogy first: the TE Kart packing desk
+This is where Git comes into the picture. **Git** is a version control program. It runs on your own computer and works without the internet. It was created in 2005 to manage the source code of the Linux kernel, and today it is the version control system almost every company uses.
 
-Picture the packing area of TE Kart's warehouse.
+## Why do we need GitHub?
 
-- **Your workbench.** You lay items out here, swap them, change your mind. Nothing on the bench is recorded yet.
-- **The open box.** When you are happy with some items, you put exactly those items into a box. Other items can stay on the bench for later.
-- **Sealing the box.** You tape the box shut and stick a label on it: what is inside, who packed it, and when. The box gets a unique tracking number. It goes on a shelf in order, after the box before it. Sealed boxes are never opened and changed.
-- **The central warehouse.** Every packing desk sends its sealed boxes to one central warehouse, so every other desk can get copies.
+Git has solved the versioning problem. Now think about the next problem.
 
-Git works the same way:
+You are not building TE Kart alone. No application is built by a single person; there are multiple developers, plus testers and DevOps engineers. So how will you share your code with a teammate? Send it to them on Teams as a zip file? Then they change it and send it back, while you were changing the same file. Whose copy is the correct one? How do you collaborate like that?
 
-| Warehouse | Git | What it really is |
-|---|---|---|
-| Workbench | **Working tree** | The files in your project folder, as you see and edit them |
-| Open box | **Staging area** | The list of changes you have chosen for your next commit |
-| Sealed, labelled box | **Commit** | A saved snapshot of the project, with author, date and message |
-| Tracking number | **Commit hash** | The unique ID of a commit, such as `7e29751` |
-| Shelf of boxes | **Repository** | All the commits, stored in the hidden `.git` folder |
-| Central warehouse | **Remote** (GitHub) | Another copy of the repository, on a server everyone can reach |
+One more question. Right now your code is stored only on your laptop. What if the laptop is lost or damaged in an accident? Is the entire code lost?
 
-Where the analogy breaks: a commit is not only "the items that changed". Each commit records the whole project as it was at that moment. Git does this cheaply because it stores an unchanged file only once and reuses it.
+To avoid these problems we have **GitHub**. GitHub is a platform that stores your Git repositories on its servers and brings collaboration: the whole team works on the same code, sees each other's changes, reviews them before they go in, and controls who is allowed to change what. Even if your laptop is gone, the code is safe on GitHub. GitLab and Bitbucket do the same job; in this course we use GitHub.
 
-## 1. Git, GitHub and why both matter
-
-**Version control** is a system that records changes to files over time, so you can see what changed, who changed it, when and why, and go back to any earlier version.
-
-**Git** is a version control program. It runs on your computer and works without the internet. It was created in 2005 to manage the source code of the Linux kernel, and it is now the most widely used version control system.
-
-**GitHub** is a website that stores Git repositories on its servers and adds team features around them: access control, pull requests, code review, issues and CI/CD pipelines. GitLab and Bitbucket do the same job.
+## Git and GitHub, side by side
 
 | | Git | GitHub |
 |---|---|---|
 | What it is | A program | A website and service |
 | Where it runs | Your computer or a server | GitHub's servers |
 | Needs the internet? | No | Yes |
-| Main job | Record history | Share history and work as a team |
+| Main job | Record versions (history) | Store the history online and work as a team |
 
-Git is **distributed**: every clone holds the complete history, not just the latest files. If GitHub were down for an hour, you could still commit, read the history and compare versions on your laptop. You only need GitHub to share.
+One more thing about Git: it is **distributed**. Every copy of a repository holds the complete history, not just the latest files. If GitHub were down for an hour, you could still save versions, read the history and compare changes on your laptop. You need GitHub only to share.
 
-Why does a DevOps engineer care? Because the things you run in production are text files: shell scripts, systemd units, nginx configs, and later Terraform, Dockerfiles and Kubernetes YAML. If those files are not in Git, you cannot review a change before it happens, and you cannot undo it cleanly after it goes wrong.
+Why does a DevOps engineer care, if they are not writing the application? Because the things a DevOps engineer runs in production are also text files: shell scripts, systemd units, nginx configs, and later Terraform, Dockerfiles and Kubernetes YAML. In the Linux module you wrote two of them for TE Kart: a health check that runs every few minutes and a nightly database backup. Right now they live on one machine. If someone edits them at 2 a.m. and the backup stops working, nobody can say what changed, who changed it, or what the working version looked like.
 
-## 2. Set up Git once
+From today that ends. Every script and every config file you write goes into Git, and from Git to GitHub.
+
+## The plan for the next three days
+
+| Day | What we cover |
+|---|---|
+| Day 1 (today) | Install and configure Git, connect your laptop to GitHub, then the fundamentals: the three areas, commits, history, diff, a first look at branches, `.gitignore`, and remotes (clone, fetch, pull, push) |
+| Day 2 | Branches in practice, pull requests and code review, merge vs rebase, resolving conflicts, branch protection |
+| Day 3 | Undoing mistakes (`restore`, `revert`, `reset`, `reflog`), `stash` and `cherry-pick`, team workflows, tags and releases |
+
+By the end of today you will be able to:
+
+- Explain what Git does and how it is different from GitHub.
+- Install and configure Git, and connect it to GitHub with an SSH key.
+- Describe the three places a change lives: the working tree, the staging area and the repository.
+- Make commits, read the history and see exactly what changed.
+- Say what a branch is, and create and switch branches (the full story is on Day 2).
+- Clone, fetch, pull and push.
+- Keep secrets and large files out of Git with `.gitignore`, and check what you are about to commit before you commit it.
+- Prove that your local history and GitHub's history are the same.
+
+## 1. Install and set up Git
 
 Work in your **WSL Ubuntu terminal** (or your course Linux VM) for this whole day. Your C08 scripts are there, and this is where TE Kart runs.
 
@@ -123,9 +122,172 @@ GitHub names the first branch of a new repository `main`. The official Git docum
 
 > [!NOTE] If Git ever opens a text editor on you (for example after `git commit` without `-m`), it is asking for a commit message. On Ubuntu this is often nano: type the message, press Ctrl+O, Enter, then Ctrl+X. To choose the editor yourself: `git config --global core.editor nano`.
 
+## 2. Connect your laptop to GitHub: SSH keys
+
+GitHub must know who you are before it lets you push, or clone a private repository. GitHub does **not** accept your account password for Git commands. You have two options:
+
+- **SSH key** (used in this course): a key pair on your machine; GitHub holds the public half.
+- **HTTPS with a token**: you type a personal access token where Git asks for a password, or a helper such as Git Credential Manager handles the login for you.
+
+> [!NOTE] No GitHub account yet? Create a free one at github.com with an email you will keep after the course, then turn on two-factor authentication under **Settings, Password and authentication**. GitHub requires it for accounts that push code.
+
+### What an SSH key pair is
+
+You met SSH keys in C04 when you logged in to a server. The idea is the same.
+
+- The **private key** (`~/.ssh/id_ed25519`) stays on your machine. Never share it, never copy it into a repository, never paste it into a chat.
+- The **public key** (`~/.ssh/id_ed25519.pub`) is safe to share. You give it to GitHub.
+- When you connect, GitHub sends a challenge that only the matching private key can answer. Your private key never leaves your machine.
+- A **fingerprint** is a short summary of a key, used to compare keys by eye.
+
+```mermaid
+sequenceDiagram
+    participant L as Your machine (private key)
+    participant G as GitHub (your public key)
+    L->>G: Connect as user git, offer my public key
+    G->>L: Is that key on an account? Prove you hold it: sign this challenge
+    L->>G: Signature made with the private key
+    G->>G: Check the signature with the public key
+    G-->>L: Accepted: you are YOUR-USERNAME
+```
+
+### Step 1: check for an existing key
+
+```bash
+ls -al ~/.ssh
+```
+
+If you see `id_ed25519` and `id_ed25519.pub`, you already have a key (perhaps the one you made in C04). You can reuse it and skip to step 3.
+
+> [!WARNING] If `ssh-keygen` asks `Overwrite (y/n)?`, answer **n**. Overwriting replaces your old key, and every server that trusted the old key will stop letting you in.
+
+### Step 2: create a key
+
+GitHub recommends the **Ed25519** key type:
+
+```bash
+ssh-keygen -t ed25519 -C "asha@example.com"
+```
+
+- `-t ed25519` chooses the key type.
+- `-C` adds a comment (a label) to the key so you can recognise it later. The email is only a label.
+
+It asks three questions:
+
+```text
+Generating public/private ed25519 key pair.
+Enter file in which to save the key (/home/asha/.ssh/id_ed25519):
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in /home/asha/.ssh/id_ed25519
+Your public key has been saved in /home/asha/.ssh/id_ed25519.pub
+The key fingerprint is:
+SHA256:kGTy3hFQHgSdUC+zJcAhNCNKD8k3q/2jKPOYjlUfKZY asha@example.com
+```
+
+A small square picture called the randomart image follows; you can ignore it. Press Enter to accept the default file. A **passphrase** encrypts the private key file, so a stolen copy is useless without it. GitHub recommends one. If you set one, load the key into the **ssh-agent** (a background program that remembers the unlocked key for your session) so you type the passphrase once, not on every push:
+
+```bash
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+```
+
+```text
+Agent pid 434
+Identity added: /home/asha/.ssh/id_ed25519 (asha@example.com)
+```
+
+### Step 3: add the public key to GitHub
+
+Print the **public** key (the `.pub` file):
+
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
+
+```text
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJqK/ukaCvHqyHe2CwE5hkjXlxp2R07l42f29/6OxRRH asha@example.com
+```
+
+Copy that one line. On GitHub: click your profile picture, then **Settings**, then **SSH and GPG keys**, then **New SSH key**. Give it a title that names the machine (for example "WSL laptop"), keep the key type **Authentication Key**, paste the line into **Key**, and click **Add SSH key**.
+
+### Step 4: test the connection
+
+```bash
+ssh -T git@github.com
+```
+
+The first time, SSH does not know GitHub's server yet and asks you to confirm it:
+
+```text
+The authenticity of host 'github.com (IP ADDRESS)' can't be established.
+ED25519 key fingerprint is SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])?
+```
+
+This protects you from connecting to a fake server. Compare the fingerprint with the one GitHub publishes on its "GitHub's SSH key fingerprints" documentation page. The Ed25519 one is `SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU`. Type `yes` only if they match. SSH saves it in `~/.ssh/known_hosts` and does not ask again.
+
+Success looks like this:
+
+```text
+Hi YOUR-USERNAME! You've successfully authenticated, but GitHub does not provide shell access.
+```
+
+The second half is normal: GitHub lets you run Git over SSH, not log in to a shell. Because no shell was opened, `ssh -T` exits with status 1 even when it worked, so judge it by the message, not the exit code.
+
+If the key is not on your account, you get:
+
+```text
+git@github.com: Permission denied (publickey).
+```
+
+### SSH and HTTPS addresses
+
+Every GitHub repository has two addresses. Use the SSH one:
+
+| Type | Address | Logs in with |
+|---|---|---|
+| SSH | `git@github.com:YOUR-USERNAME/tekart-ops.git` | Your SSH key |
+| HTTPS | `https://github.com/YOUR-USERNAME/tekart-ops.git` | A token or a credential helper |
+
+If you already cloned with HTTPS and Git keeps asking for a username and password, switch the remote to SSH (remotes are explained in section 9):
+
+```bash
+git remote set-url origin git@github.com:YOUR-USERNAME/tekart-ops.git
+```
+
+> [!NOTE] HTTPS is a valid alternative, for example on a network that blocks SSH (port 22). GitHub recommends **fine-grained** personal access tokens with an expiry date, created under **Settings, Developer settings, Personal access tokens**, with the **Contents** permission set to read and write to push. Treat a token exactly like a password.
+
 ## 3. The three areas: working tree, staging area, repository
 
 This is the most important idea of the day. Every change you make travels through three areas, and most Git confusion comes from not knowing which area a change is in.
+
+### Start with an analogy: the TE Kart packing desk
+
+Picture the packing area of TE Kart's warehouse.
+
+- **Your workbench.** You lay items out here, swap them, change your mind. Nothing on the bench is recorded yet.
+- **The open box.** When you are happy with some items, you put exactly those items into a box. Other items can stay on the bench for later.
+- **Sealing the box.** You tape the box shut and stick a label on it: what is inside, who packed it, and when. The box gets a unique tracking number. It goes on a shelf in order, after the box before it. Sealed boxes are never opened and changed.
+- **The central warehouse.** Every packing desk sends its sealed boxes to one central warehouse, so every other desk can get copies.
+
+Git works the same way:
+
+| Warehouse | Git | What it really is |
+|---|---|---|
+| Workbench | **Working tree** | The files in your project folder, as you see and edit them |
+| Open box | **Staging area** | The list of changes you have chosen for your next commit |
+| Sealed, labelled box | **Commit** | A saved snapshot of the project, with author, date and message |
+| Tracking number | **Commit hash** | The unique ID of a commit, such as `7e29751` |
+| Shelf of boxes | **Repository** | All the commits, stored in the hidden `.git` folder |
+| Central warehouse | **Remote** (GitHub) | Another copy of the repository, on a server everyone can reach |
+
+Where the analogy breaks: a commit is not only "the items that changed". Each commit records the whole project as it was at that moment. Git does this cheaply because it stores an unchanged file only once and reuses it.
+
+> [!TIP] Open the [Git three trees simulator](https://siva9800.github.io/devops-animations/git/git-three-trees.html) in another tab. You can click through add and commit while you read.
+
+Now the same three areas in Git's own words:
 
 - **Working tree:** the normal files in your project folder. You edit them with any editor. Git notices changes here but does not save them.
 - **Staging area** (also called the **index**): a holding area for the exact changes you want in your next commit. `git add` puts changes here.
@@ -816,142 +978,7 @@ Git refuses because accepting your push would throw away the other person's comm
 
 > [!WARNING] Never use `git push --force` to make a rejection go away. It replaces the remote's history with yours and deletes your teammate's work from the shared branch.
 
-## 10. Connecting to GitHub: SSH keys
-
-GitHub must know who you are before it lets you push, or clone a private repository. GitHub does **not** accept your account password for Git commands. You have two options:
-
-- **SSH key** (used in this course): a key pair on your machine; GitHub holds the public half.
-- **HTTPS with a token**: you type a personal access token where Git asks for a password, or a helper such as Git Credential Manager handles the login for you.
-
-### What an SSH key pair is
-
-You met SSH keys in C04 when you logged in to a server. The idea is the same.
-
-- The **private key** (`~/.ssh/id_ed25519`) stays on your machine. Never share it, never copy it into a repository, never paste it into a chat.
-- The **public key** (`~/.ssh/id_ed25519.pub`) is safe to share. You give it to GitHub.
-- When you connect, GitHub sends a challenge that only the matching private key can answer. Your private key never leaves your machine.
-- A **fingerprint** is a short summary of a key, used to compare keys by eye.
-
-```mermaid
-sequenceDiagram
-    participant L as Your machine (private key)
-    participant G as GitHub (your public key)
-    L->>G: Connect as user git, offer my public key
-    G->>L: Is that key on an account? Prove you hold it: sign this challenge
-    L->>G: Signature made with the private key
-    G->>G: Check the signature with the public key
-    G-->>L: Accepted: you are YOUR-USERNAME
-```
-
-### Step 1: check for an existing key
-
-```bash
-ls -al ~/.ssh
-```
-
-If you see `id_ed25519` and `id_ed25519.pub`, you already have a key (perhaps the one you made in C04). You can reuse it and skip to step 3.
-
-> [!WARNING] If `ssh-keygen` asks `Overwrite (y/n)?`, answer **n**. Overwriting replaces your old key, and every server that trusted the old key will stop letting you in.
-
-### Step 2: create a key
-
-GitHub recommends the **Ed25519** key type:
-
-```bash
-ssh-keygen -t ed25519 -C "asha@example.com"
-```
-
-- `-t ed25519` chooses the key type.
-- `-C` adds a comment (a label) to the key so you can recognise it later. The email is only a label.
-
-It asks three questions:
-
-```text
-Generating public/private ed25519 key pair.
-Enter file in which to save the key (/home/asha/.ssh/id_ed25519):
-Enter passphrase (empty for no passphrase):
-Enter same passphrase again:
-Your identification has been saved in /home/asha/.ssh/id_ed25519
-Your public key has been saved in /home/asha/.ssh/id_ed25519.pub
-The key fingerprint is:
-SHA256:kGTy3hFQHgSdUC+zJcAhNCNKD8k3q/2jKPOYjlUfKZY asha@example.com
-```
-
-A small square picture called the randomart image follows; you can ignore it. Press Enter to accept the default file. A **passphrase** encrypts the private key file, so a stolen copy is useless without it. GitHub recommends one. If you set one, load the key into the **ssh-agent** (a background program that remembers the unlocked key for your session) so you type the passphrase once, not on every push:
-
-```bash
-eval "$(ssh-agent -s)"
-ssh-add ~/.ssh/id_ed25519
-```
-
-```text
-Agent pid 434
-Identity added: /home/asha/.ssh/id_ed25519 (asha@example.com)
-```
-
-### Step 3: add the public key to GitHub
-
-Print the **public** key (the `.pub` file):
-
-```bash
-cat ~/.ssh/id_ed25519.pub
-```
-
-```text
-ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJqK/ukaCvHqyHe2CwE5hkjXlxp2R07l42f29/6OxRRH asha@example.com
-```
-
-Copy that one line. On GitHub: click your profile picture, then **Settings**, then **SSH and GPG keys**, then **New SSH key**. Give it a title that names the machine (for example "WSL laptop"), keep the key type **Authentication Key**, paste the line into **Key**, and click **Add SSH key**.
-
-### Step 4: test the connection
-
-```bash
-ssh -T git@github.com
-```
-
-The first time, SSH does not know GitHub's server yet and asks you to confirm it:
-
-```text
-The authenticity of host 'github.com (IP ADDRESS)' can't be established.
-ED25519 key fingerprint is SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU.
-This key is not known by any other names.
-Are you sure you want to continue connecting (yes/no/[fingerprint])?
-```
-
-This protects you from connecting to a fake server. Compare the fingerprint with the one GitHub publishes on its "GitHub's SSH key fingerprints" documentation page. The Ed25519 one is `SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU`. Type `yes` only if they match. SSH saves it in `~/.ssh/known_hosts` and does not ask again.
-
-Success looks like this:
-
-```text
-Hi YOUR-USERNAME! You've successfully authenticated, but GitHub does not provide shell access.
-```
-
-The second half is normal: GitHub lets you run Git over SSH, not log in to a shell. Because no shell was opened, `ssh -T` exits with status 1 even when it worked, so judge it by the message, not the exit code.
-
-If the key is not on your account, you get:
-
-```text
-git@github.com: Permission denied (publickey).
-```
-
-### SSH and HTTPS addresses
-
-Every GitHub repository has two addresses. Use the SSH one:
-
-| Type | Address | Logs in with |
-|---|---|---|
-| SSH | `git@github.com:YOUR-USERNAME/tekart-ops.git` | Your SSH key |
-| HTTPS | `https://github.com/YOUR-USERNAME/tekart-ops.git` | A token or a credential helper |
-
-If you already cloned with HTTPS and Git keeps asking for a username and password, switch the remote to SSH:
-
-```bash
-git remote set-url origin git@github.com:YOUR-USERNAME/tekart-ops.git
-```
-
-> [!NOTE] HTTPS is a valid alternative, for example on a network that blocks SSH (port 22). GitHub recommends **fine-grained** personal access tokens with an expiry date, created under **Settings, Developer settings, Personal access tokens**, with the **Contents** permission set to read and write to push. Treat a token exactly like a password.
-
-## 11. From today, every script and config goes into Git
+## 10. From today, every script and config goes into Git
 
 So far the "real" copy of your health check is the one in `/usr/local/bin`, and the timer is in `/etc/systemd/system`. That is backwards. From today:
 
@@ -984,7 +1011,7 @@ diff ~/tekart-ops/scripts/healthcheck.sh /usr/local/bin/healthcheck.sh && echo "
 
 `diff` prints nothing and exits with 0 when the files are identical. Any output is **drift**: the server has quietly become different from the repository. Later in the course, CI/CD pipelines and GitOps do this install-and-compare work for you. The rule is the same.
 
-## 12. Prove it: your history matches GitHub's
+## 11. Prove it: your history matches GitHub's
 
 "I pushed it" is a claim. Here is the evidence. Your latest commit:
 
@@ -1026,7 +1053,7 @@ Same messages, same short hashes, same order.
 | You see | What it means | Check with | Fix |
 |---|---|---|---|
 | `fatal: not a git repository (or any of the parent directories): .git` | You are not inside a repository | `pwd`, `ls -a` (is there a `.git`?) | `cd` into the repository folder |
-| `Author identity unknown` ... `Please tell me who you are.` | Name and email are not set | `git config --global --list` | Set `user.name` and `user.email` (section 2) |
+| `Author identity unknown` ... `Please tell me who you are.` | Name and email are not set | `git config --global --list` | Set `user.name` and `user.email` (section 1) |
 | You committed, but GitHub does not show it | You did not push | `git status` says `Your branch is ahead of 'origin/main' by 1 commit.` | `git push` |
 | A file in `.gitignore` still shows as modified | It was tracked before the rule existed | `git ls-files <file>` prints its name | `git rm --cached <file>`, then commit |
 | `git diff` shows nothing, but you changed files | The changes are already staged | `git diff --staged` | Nothing is wrong |
