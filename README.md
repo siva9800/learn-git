@@ -1,4 +1,4 @@
-# learn-git: DevOps Core Git days
+# learn-linux: DevOps Core Git days
 
 This branch (`devops-core`) holds the **Git & GitHub days of the DevOps Core**: the shared core that both Tech Enthusiastic DevOps courses teach. Each day is one class: notes, a quiz, a hands-on lab with checks, and an assignment.
 
