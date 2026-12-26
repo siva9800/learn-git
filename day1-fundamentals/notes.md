@@ -303,6 +303,35 @@ flowchart LR
 
 A TE Kart example. You fixed a bug in `cart.py` and you are halfway through a new feature in `login.py`. You want to save the bug fix now and keep working on login. So you stage only `cart.py` and commit it. `login.py` stays on your desk for later.
 
+### Why have a middle step at all?
+
+Git could simply save every changed file when you commit. Instead it asks you to choose first. *Why?*
+
+Think of a UPI payment. You type the amount, check the name, and only then press Pay. The staging area is that check screen. It gives you a moment to look at exactly what is going into the commit before it becomes history.
+
+It lets you:
+- split your work into small commits that each do one thing ("Show quantity in cart", then later "Add login page"), even if you changed both files on the same afternoon
+- leave half-finished work, debug prints and experiments out of a commit
+- check the exact content of the next commit with `git diff --staged` before you commit
+
+### Where each area lives
+
+| Area | Where it is on your laptop | Command to look at it |
+|---|---|---|
+| Working directory | The normal files in your project folder | `ls`, your editor |
+| Staging area | One file: `.git/index` | `git status`, `git diff --staged` |
+| Repository | The rest of the `.git` folder | `git log`, `git show` |
+
+### Where you will use the staging area today
+
+| Section | What you learn |
+|---|---|
+| 8. `git status` | How to see which files are staged and which are not |
+| 9. `git add` and `git commit` | How to stage and commit, and the staging area up close |
+| 10. `git diff` | How to compare your files with the staging area, and the staging area with the last commit |
+| 14. `.gitignore` | How to keep files out of the staging area for good |
+| 15. Undoing changes | How to take a file out of the staging area (`git restore --staged`) |
+
 > Do it live: in the [Three Trees simulator](../animations/git-three-trees.html), click Edit, then add, then commit, and watch a file travel across all three areas.
 
 ---
@@ -491,6 +520,200 @@ no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
 Nothing was committed. The box by the door was empty. Stage first, then commit.
+
+### The staging area, up close
+
+This part shows four things about the staging area that people often get wrong. Type along. Before you start, put `app.py` back the way it was with `git restore app.py` (section 15 explains it), so `git status` shows only what we change here.
+
+#### 1. Two changes, two commits
+
+You change two files: a small fix in `cart.py` (show the quantity) and the start of a password check in `login.py`, which is not finished.
+
+```console
+$ git status -s
+ M cart.py
+ M login.py
+```
+
+Both are modified, neither is staged (the M is in the right column). The cart fix is ready, the login work is not. So stage only the cart:
+
+```console
+$ git add cart.py
+$ git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   cart.py
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   login.py
+
+$ git status -s
+M  cart.py
+ M login.py
+```
+
+`git status` shows two lists. "Changes to be committed" is the staging area. "Changes not staged for commit" is still only on your desk. In the short form, the M for `cart.py` moved to the left column.
+
+```console
+$ git commit -m "Show quantity in cart"
+[main b7176f4] Show quantity in cart
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+$ git status -s
+ M login.py
+```
+
+One file changed in that commit: only `cart.py`. Your login work is still there, safe and uncommitted, for when it is ready.
+
+#### 2. `git add` stages the file as it is right now
+
+This one surprises many beginners. `git add` does not mean "include this file in the next commit, whatever it looks like then". It copies the file as it is at that moment into the staging area. Edit the file again afterwards, and the new edit is not staged.
+
+Try it in three steps:
+
+1. Add the line `print("Cart updated")` to `cart.py` and save.
+2. Run `git add cart.py`.
+3. Add one more line, `print("DEBUG")`, and save. Don't run `git add` this time: it is a debug line you don't want to commit.
+
+```console
+$ git status -s
+MM cart.py
+ M login.py
+```
+
+`MM` means: modified and staged (left M), and modified again since (right M). The same file is in both lists:
+
+```console
+$ git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   cart.py
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   cart.py
+	modified:   login.py
+```
+
+Which version goes into the commit? Ask Git:
+
+```console
+$ git diff --staged
+diff --git a/cart.py b/cart.py
+index e5be9e3..44cb329 100644
+--- a/cart.py
++++ b/cart.py
+@@ -1,2 +1,3 @@
+ def add_to_cart(item, qty=1):
+     print("Added", qty, "x", item)
++    print("Cart updated")
+$ git diff
+diff --git a/cart.py b/cart.py
+index 44cb329..bf2de26 100644
+--- a/cart.py
++++ b/cart.py
+@@ -1,3 +1,4 @@
+ def add_to_cart(item, qty=1):
+     print("Added", qty, "x", item)
+     print("Cart updated")
++    print("DEBUG")
+...
+```
+
+`git diff --staged` shows what the commit will contain: "Cart updated". `git diff` shows what is only on your desk: the DEBUG line (and the login change). Commit:
+
+```console
+$ git commit -m "Confirm cart update"
+[main ff91609] Confirm cart update
+ 1 file changed, 1 insertion(+)
+$ git status -s
+ M cart.py
+ M login.py
+```
+
+The commit took the staged version, one line. The DEBUG line is still in your file, not committed. If you want the latest version of a file in the commit, run `git add` again after your last edit. That is why the habit is: `git status`, `git diff --staged`, then `git commit`.
+
+#### 3. What the staging area really holds
+
+People often picture the staging area as a list of changes. It is more than that: it holds a full copy of every tracked file, exactly as it will be in the next commit. Most files are simply the same as in the last commit, so `git status` doesn't mention them. You can see the whole list:
+
+```console
+$ git ls-files --stage
+100644 4f9469235ed070659d41f9aa71f3be2451e899f8 0	app.py
+100644 44cb329f5ed9d60ad5c6a475f6444171c03e41d5 0	cart.py
+100644 b08fdde6dd3813a2619605f93900cddd2be8c8af 0	login.py
+```
+
+Every tracked file is there, not only the ones you changed. The long number is the ID of that file's content inside `.git`. Look at `cart.py`: `44cb329`, the same ID as the right side of `index e5be9e3..44cb329` in `git diff --staged` above. That is the "Cart updated" version, the one you staged. All of this is stored in one file, `.git/index`. That is why the staging area is also called the index.
+
+So a commit is not "the files I added". A commit is a snapshot of the whole staging area at that moment. `git add` changes the staging area, and `git commit` saves it.
+
+#### 4. The different ways to run `git add`
+
+Say you changed `app.py`, deleted `login.py`, and created `wishlist.py` and `pages/offers.py`:
+
+```console
+$ git status -s
+ M app.py
+ D login.py
+?? pages/
+?? wishlist.py
+```
+
+Here is what each form stages (each result below is from a fresh start):
+
+```console
+$ git add -u                  # only files Git already tracks: changes and deletions
+$ git status -s
+M  app.py
+D  login.py
+?? pages/
+?? wishlist.py
+```
+
+```console
+$ cd pages
+$ git add .                   # "." means this folder and below, so only pages/
+$ git status -s
+ M ../app.py
+ D ../login.py
+A  offers.py
+?? ../wishlist.py
+```
+
+```console
+$ git add .                   # from the top folder: everything in the project
+$ git status -s
+M  app.py
+D  login.py
+A  pages/offers.py
+A  wishlist.py
+```
+
+| Command | What it stages |
+|---|---|
+| `git add cart.py` | That one file |
+| `git add cart.py login.py` | Those files |
+| `git add pages/` | Everything changed inside that folder |
+| `git add .` | Everything changed in the current folder and below: new files, changes and deletions |
+| `git add -A` | Everything changed in the whole project, from whichever folder you run it in |
+| `git add -u` | Only files Git already tracks (changes and deletions). New files are left out |
+| `git add -p` | Pieces of a file, one at a time. See [Day 6](../day6-power-tools/notes.md) |
+
+Run from the top folder of the project, `git add .` and `git add -A` do the same thing. Most people use `git add .` there, then check `git status` before committing.
+
+#### Where is my change right now?
+
+| You see it in... | It is... | To look at it | To take it back |
+|---|---|---|---|
+| "Changes not staged for commit" (right column) | Only in your working directory | `git diff` | `git restore <file>` throws it away |
+| "Changes to be committed" (left column) | In the staging area | `git diff --staged` | `git restore --staged <file>` unstages it, the edit stays in your file |
+| `git log` | In a commit, in the repository | `git show <id>` | Day 4: [Undo](../day4-advanced-git/revert.md) |
+| "Untracked files" | Nowhere in Git yet | open the file | delete it, or `.gitignore` it (section 14) |
 
 ### What a commit really is
 
@@ -1120,6 +1343,8 @@ Undoing a commit you already made is a bigger topic. Here is the map; the detail
 8. You see "HEAD detached at 4616e92". What happened, and how do you get back?
 9. You added `.env` to `.gitignore`, but `git status` still shows `.env` as modified. Why, and what is the fix?
 10. Your API key was pushed to GitHub yesterday. Today you removed it in a new commit. Are you safe? What must you do?
+11. `git status -s` shows `MM cart.py`. What does each M mean, and which version of `cart.py` goes into the next commit?
+12. You changed `cart.py` and `login.py`, but only the cart change is finished. How do you commit only the cart change?
 
 <details>
 <summary>Answers</summary>
@@ -1134,6 +1359,8 @@ Undoing a commit you already made is a bigger topic. Here is the map; the detail
 8. HEAD points directly at an old commit, not at a branch. Run `git switch main` (or `git switch -`).
 9. `.gitignore` does not apply to files that are already tracked. Run `git rm --cached .env`, then commit.
 10. No. The key is still in history and may already be copied. Change (rotate) the key at the service that issued it.
+11. Left M: a change is staged. Right M: the file was changed again after `git add`. The staged version goes in; run `git add cart.py` again if you want the latest edit too. `git diff --staged` shows exactly what will be committed.
+12. `git add cart.py`, then `git commit -m "..."`. `login.py` stays modified in your working directory, not committed.
 
 </details>
 
