@@ -1,6 +1,6 @@
-# 🌍 Contributing to Open Source — The Complete Guide
+# Contributing to Open Source: The Complete Guide
 
-> The git mechanics are in [Day 3 §9](./day3-remote-github/notes.md#9-contributing-to-an-open-source-project---step-by-step).  
+> The git mechanics are in [Day 3, section 14](./day3-remote-github/notes.md#14-contributing-to-open-source-short-version).  
 > **This guide** covers everything around them: how to find projects, write a PR that gets merged, handle review feedback, and grow from "first PR" to "trusted contributor."
 
 ---
@@ -19,30 +19,30 @@ This guide is the part most contributors had to learn the hard way.
 
 ---
 
-## 📍 Part 1 — Why contribute (be honest with yourself)
+## Part 1: Why contribute (be honest with yourself)
 
 Pick a reason. It changes the projects you should target.
 
 | Your reason | Best target projects |
 |-------------|---------------------|
-| **Learn a language / framework deeper** | Mid-size projects (1k–20k stars) — small enough to read, big enough to teach |
+| **Learn a language / framework deeper** | Mid-size projects (1k-20k stars): small enough to read, big enough to teach |
 | **Build a portfolio for a job hunt** | Projects in the company's stack; bonus if they're used by that company |
-| **Give back to a tool you love** | The exact tool — start with docs, then bugs |
-| **Get hired by the project's company** | Their official OSS — many companies hire from regular contributors |
+| **Give back to a tool you love** | The exact tool: start with docs, then bugs |
+| **Get hired by the project's company** | Their official OSS: many companies hire from regular contributors |
 | **Build credibility / personal brand** | A few projects with high visibility, sustained over time |
 | **Have fun / kill boredom** | Something delightful (games, art, generative tools, niche utilities) |
 
-> ⚠️ "I want to contribute to React/Linux/Kubernetes as my first PR" — usually a bad idea. These projects have hundreds of contributors and very high standards. Start smaller, work up.
+> **Warning:** "I want to contribute to React/Linux/Kubernetes as my first PR": usually a bad idea. These projects have hundreds of contributors and very high standards. Start smaller, work up.
 
 ---
 
-## 🔍 Part 2 — How to find your first project
+## Part 2: How to find your first project
 
-### Strategy 1 — Start with what you already use
+### Strategy 1: Start with what you already use
 
-Look at the tools open on your laptop right now. Library, CLI, VS Code extension, browser plugin, blog generator, the editor you typed this in. Each one has a GitHub repo. **You already understand the user experience** — that's half the battle.
+Look at the tools open on your laptop right now. Library, CLI, VS Code extension, browser plugin, blog generator, the editor you typed this in. Each one has a GitHub repo. **You already understand the user experience**: that's half the battle.
 
-### Strategy 2 — Search GitHub for beginner-friendly issues
+### Strategy 2: Search GitHub for beginner-friendly issues
 
 GitHub has labels for this. Try these URLs (replace the language):
 
@@ -55,20 +55,20 @@ Standard labels:
 |-------|---------|
 | `good first issue` | Maintainers explicitly want a newcomer to take this |
 | `help wanted` | Maintainers welcome any contributor (not newbie-only) |
-| `documentation` | Docs improvements — lower bar than code |
+| `documentation` | Docs improvements: lower bar than code |
 | `up-for-grabs` | Same idea, older label |
-| `hacktoberfest` | Tagged during October — usually low bar |
+| `hacktoberfest` | Tagged during October: usually low bar |
 
-### Strategy 3 — Aggregator sites
+### Strategy 3: Aggregator sites
 
-- **firstcontributions.github.io** — curated beginner-friendly repos
-- **goodfirstissue.dev** — searchable index of `good first issue` tickets
-- **up-for-grabs.net** — same idea, different curation
-- **github.com/explore** — trending and recommended repos based on your activity
+- **firstcontributions.github.io**: curated beginner-friendly repos
+- **goodfirstissue.dev**: searchable index of `good first issue` tickets
+- **up-for-grabs.net**: same idea, different curation
+- **github.com/explore**: trending and recommended repos based on your activity
 
-### Strategy 4 — The "scratch your itch" rule
+### Strategy 4: The "scratch your itch" rule
 
-You're using a tool. It does something annoying. The fix is one PR. **This is the highest-conversion contribution path** — you're already motivated, you already know the bug exists, and you'll actually use your own fix.
+You're using a tool. It does something annoying. The fix is one PR. **This is the highest-conversion contribution path**: you're already motivated, you already know the bug exists, and you'll actually use your own fix.
 
 ### Healthy signals when choosing a project
 
@@ -88,7 +88,7 @@ If 3+ red flags: pick another project. Your work will rot in their PR queue.
 
 ---
 
-## 📜 Part 3 — Anatomy of a healthy OSS project
+## Part 3: Anatomy of a healthy OSS project
 
 Every project has these files. Read them **before** writing any code.
 
@@ -98,9 +98,9 @@ Every project has these files. Read them **before** writing any code.
 | `CONTRIBUTING.md` | How to contribute | **Treat as the law.** Branch naming, PR style, tests required, commit format |
 | `CODE_OF_CONDUCT.md` | Behavior expectations | Read it. Internalize it. |
 | `LICENSE` | Legal terms | Confirms you're allowed to contribute and use the code |
-| `SECURITY.md` | How to report vulnerabilities | If you find a security bug, **don't open a public issue** — follow this file |
+| `SECURITY.md` | How to report vulnerabilities | If you find a security bug, **don't open a public issue**: follow this file |
 | `CODEOWNERS` (`.github/CODEOWNERS`) | Who reviews which paths | Tells you who'll review your PR |
-| `.github/ISSUE_TEMPLATE/` | Issue templates | Use them — don't open freeform issues |
+| `.github/ISSUE_TEMPLATE/` | Issue templates | Use them: don't open freeform issues |
 | `.github/PULL_REQUEST_TEMPLATE.md` | PR template | Your PR description starts from this |
 | `CHANGELOG.md` / `RELEASES` | What changed when | Helps you understand the project's recent direction |
 
@@ -108,7 +108,7 @@ If a project has no `CONTRIBUTING.md`, look at recent merged PRs to see the de f
 
 ---
 
-## 🛠 Part 4 — One-time setup
+## Part 4: One-time setup
 
 Get this right once, save hours forever.
 
@@ -137,7 +137,7 @@ git config --global tag.gpgsign true
 ```
 Then add the *same* public key to GitHub → Settings → **SSH and GPG Keys** → as a **Signing Key** (not just auth key). Future commits show "Verified" on github.com.
 
-### GitHub CLI (`gh`) — saves you many browser trips
+### GitHub CLI (`gh`): saves you many browser trips
 ```bash
 gh auth login                         # log in once
 gh repo fork ORIG_OWNER/REPO --clone  # fork + clone in one command
@@ -161,9 +161,9 @@ These five lines remove 80% of daily friction.
 
 ---
 
-## 🪜 Part 5 — The full mechanical flow (one-pager)
+## Part 5: The full mechanical flow (one-pager)
 
-The detailed step-by-step lives in [Day 3 §9](./day3-remote-github/notes.md#9-contributing-to-an-open-source-project---step-by-step). The summary:
+The detailed step-by-step lives in [Day 3, section 14](./day3-remote-github/notes.md#14-contributing-to-open-source-short-version). The summary:
 
 ```mermaid
 sequenceDiagram
@@ -213,7 +213,7 @@ gh pr create --fill --web                    # browse to verify base+head, then 
 
 ---
 
-## ✍️ Part 6 — Writing a PR that gets merged
+## Part 6: Writing a PR that gets merged
 
 This is where most first-time contributors lose. Code is fine; the PR description kills it.
 
@@ -247,7 +247,7 @@ That's it. Reviewers can decide in 60 seconds whether to dive in.
 6. **Does the PR description make sense?**
 7. **Is the actual diff correct?**
 
-Notice the code is #7. That's not a joke. If 1–6 fail, the maintainer never gets to #7.
+Notice the code is #7. That's not a joke. If 1-6 fail, the maintainer never gets to #7.
 
 ### Small PR > Big PR (almost always)
 
@@ -262,10 +262,10 @@ Maintainers want **easy yes/no decisions**. A 5-line PR is an easy yes.
 
 ### Anti-patterns that get PRs closed
 
-- "Drive-by formatting" — running prettier on the whole file you touched
+- "Drive-by formatting": running prettier on the whole file you touched
 - Adding a new dependency without discussion
 - Refactoring "while I'm here"
-- "Bumped node_modules" — unrequested dep updates
+- "Bumped node_modules": unrequested dep updates
 - Mixing fix + feature in one PR
 - Reformatting line endings (CRLF/LF) silently
 - Commits like `wip`, `fix`, `more changes`, `fixed comments`
@@ -293,9 +293,9 @@ Use **imperative mood**: "fix bug", not "fixed bug" or "fixes bug".
 
 ---
 
-## 🔁 Part 7 — Handling review feedback (the human part)
+## Part 7: Handling review feedback (the human part)
 
-This is where the most learning happens — and where most contributors quit.
+This is where the most learning happens: and where most contributors quit.
 
 ### Mindset
 
@@ -332,7 +332,7 @@ Specific + polite + open-ended = wins. Stubborn + defensive = loses.
 Some maintainers are slow. Some are overwhelmed. Some have life happen.
 
 - Wait 1 week from PR open: do nothing
-- Wait 2 weeks: polite bump ("Hi! Friendly nudge in case this fell off your radar 🙂")
+- Wait 2 weeks: polite bump ("Hi! Friendly nudge in case this fell off your radar")
 - Wait 4 weeks: bump again, tag the maintainer mentioned in `CODEOWNERS`
 - Wait 2+ months: consider closing the PR with a note and moving on. Your time matters.
 
@@ -353,23 +353,23 @@ Happens. Reasons:
 
 ---
 
-## 🏆 Part 8 — After your first merged PR
+## Part 8: After your first merged PR
 
 A first-PR-merged dopamine hit is huge. Use it.
 
 ### Day-of
 - Star the project (if you didn't already)
-- Tweet/post: "Just landed my first PR in <project>!" — small but real signal to your network
+- Tweet/post: "Just landed my first PR in <project>!": small but real signal to your network
 - Add it to your portfolio / resume
 
 ### Week 1
 - Pick **two more issues** in the same project. The activation energy for PRs 2+ is much lower than for PR 1.
-- Watch the repo (GitHub → Watch → Releases or All Activity) — context compounds.
+- Watch the repo (GitHub → Watch → Releases or All Activity): context compounds.
 
 ### Month 1
 - Triage issues: reproduce bugs others report, ask clarifying questions. Maintainers love this.
 - Review other people's PRs. You'll learn the project's standards faster than any other way.
-- Look at `git shortlog -sn` in the project — see who the regulars are, who reviews PRs.
+- Look at `git shortlog -sn` in the project: see who the regulars are, who reviews PRs.
 
 ### Becoming a recognized contributor
 
@@ -387,17 +387,17 @@ This takes 6 months to 2 years for substantial projects. No shortcut.
 The hard part is consistency. Tactics that work:
 
 - **One PR every 2 weeks** is more impressive than 30 PRs in one weekend
-- Pick **2–3 projects max** to follow seriously
+- Pick **2-3 projects max** to follow seriously
 - Use your daily tools, fix what annoys you, send the fix
-- Skip months when life is busy — no one is keeping score
+- Skip months when life is busy: no one is keeping score
 
 ---
 
-## 🗂 Part 9 — Special workflows worth knowing
+## Part 9: Special workflows worth knowing
 
 ### Hacktoberfest (October)
 
-Annual event where contributing PRs earn a swag prize. **Good for first-timers**, but maintainers also see a flood of low-quality "fix typo" spam. If you do it, do it well — pick `hacktoberfest`-labeled repos that want serious contributions.
+Annual event where contributing PRs earn a swag prize. **Good for first-timers**, but maintainers also see a flood of low-quality "fix typo" spam. If you do it, do it well: pick `hacktoberfest`-labeled repos that want serious contributions.
 
 ### Google Summer of Code (GSoC) & Outreachy
 
@@ -407,12 +407,12 @@ Paid, mentored programs (~3 months) where students contribute to OSS projects. A
 
 Some projects require you to certify origin/license of your contribution:
 
-- **DCO (Developer Certificate of Origin)** — sign each commit with `-s`:
+- **DCO (Developer Certificate of Origin)**: sign each commit with `-s`:
   ```bash
   git commit -s -m "fix: bug"
   # adds: Signed-off-by: Your Name <you@example.com>
   ```
-- **CLA (Contributor License Agreement)** — a one-time legal agreement, often via a bot that comments on your first PR. Read it before signing.
+- **CLA (Contributor License Agreement)**: a one-time legal agreement, often via a bot that comments on your first PR. Read it before signing.
 
 ### Sponsorship (GitHub Sponsors / Open Collective)
 
@@ -421,7 +421,7 @@ Maintainers can be paid. If a project saves you real money, sponsor it. Even $5/
 ### Becoming a maintainer
 
 If invited:
-- You now have power over a community space — go slowly
+- You now have power over a community space: go slowly
 - Read other maintainers' decisions before reversing them
 - Be more polite in review than you'd expect to receive
 - Establish a **release cadence** and stick to it
@@ -429,7 +429,7 @@ If invited:
 
 ---
 
-## 🚑 Part 10 — Failure modes and how to recover
+## Part 10: Failure modes and how to recover
 
 ### "I pushed sensitive data to my PR branch"
 
@@ -454,7 +454,7 @@ git reset --hard <sha-from-reflog>
 
 Can't happen if you `git remote set-url --push upstream DISABLE` (Step 3 in setup). Do that.
 
-If you did it via a clone of upstream (not your fork): the push will fail with "Permission denied." No harm done — just `git push origin ...` instead.
+If you did it via a clone of upstream (not your fork): the push will fail with "Permission denied." No harm done: just `git push origin ...` instead.
 
 ### "I lost track of which fork is mine"
 
@@ -493,11 +493,11 @@ git push --force-with-lease origin <branch>
 If the branch was on a public repo and someone else had it locally:
 - Apologize on the PR
 - Tell them how to recover: `git fetch && git reset --hard origin/<branch>` (warn them this discards local work)
-- Going forward, **always** use `--force-with-lease` — it would have prevented this
+- Going forward, **always** use `--force-with-lease`: it would have prevented this
 
 ---
 
-## 🧭 Part 11 — A 30-day plan
+## Part 11: A 30-day plan
 
 If you have nothing else and want to start *today*:
 
@@ -508,32 +508,32 @@ If you have nothing else and want to start *today*:
 | 3 | Run the project locally. Get the tests passing. |
 | 4 | Read 5 recently-merged PRs in the project. Notice the style. |
 | 5 | Pick one issue tagged `good first issue` or `docs`. Comment "I'd like to work on this" if convention requires it. |
-| 6–10 | Implement the fix. Commit cleanly. Push to your fork. Open PR. |
+| 6-10 | Implement the fix. Commit cleanly. Push to your fork. Open PR. |
 | 11 | Wait for review. Triage another project's issues while you wait. |
-| 12–14 | Respond to review feedback. Iterate. |
-| 15 | PR merged (or closed with feedback — learn either way). |
-| 16–30 | Pick 2–3 more issues in the same project. Build the muscle. |
+| 12-14 | Respond to review feedback. Iterate. |
+| 15 | PR merged (or closed with feedback: learn either way). |
+| 16-30 | Pick 2-3 more issues in the same project. Build the muscle. |
 
 After 30 days you'll be ahead of 99% of people who say "I'll contribute to OSS someday."
 
 ---
 
-## 🎓 Resources
+## Resources
 
-- **firstcontributions.github.io** — interactive tutorial
-- **opensource.guide** — GitHub's own guide
-- **github.com/freeCodeCamp/how-to-contribute-to-open-source** — curated list
-- **The Architecture of Open Source Applications** (free book) — read one chapter
-- **github.com/forem/forem** & **github.com/home-assistant/core** — friendly projects with many beginner issues
-- **github.com/EddieHubCommunity** — newcomer-friendly community
+- **firstcontributions.github.io**: interactive tutorial
+- **opensource.guide**: GitHub's own guide
+- **github.com/freeCodeCamp/how-to-contribute-to-open-source**: curated list
+- **The Architecture of Open Source Applications** (free book): read one chapter
+- **github.com/forem/forem** & **github.com/home-assistant/core**: friendly projects with many beginner issues
+- **github.com/EddieHubCommunity**: newcomer-friendly community
 
 ---
 
-## ✅ TL;DR
+## TL;DR
 
 1. Pick a small project you already use
 2. Read its `CONTRIBUTING.md` like it's the law
-3. Find a `good first issue` — or fix something that annoys you
+3. Find a `good first issue`: or fix something that annoys you
 4. **Fork → clone your fork → branch off upstream → small commit → rebase → push → PR**
 5. Write the PR description like the maintainer is busy (they are)
 6. Respond to feedback graciously, even when it stings
@@ -545,4 +545,4 @@ Now go ship a PR.
 
 ---
 
-← [Back to Day 3](./day3-remote-github/notes.md) · [Interview Questions](./interview-questions.md) · [Main README](./README.md)
+← [Back to Day 3](./day3-remote-github/notes.md) · [Interview Questions](./interview-questions.md) · [Main README](./Readme.md)
